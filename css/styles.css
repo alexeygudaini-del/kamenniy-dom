@@ -1610,6 +1610,11 @@ p {
   color: #B71C1C;
 }
 
+.form-status.error a {
+  color: inherit;
+  font-weight: 600;
+}
+
 .form-status.pending {
   background: var(--color-bg-section);
   border-color: var(--color-divider);

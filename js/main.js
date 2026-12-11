@@ -934,9 +934,27 @@
     status.setAttribute('role', type === 'error' ? 'alert' : 'status');
   }
 
+  function showFormError(form, message) {
+    const status = form.querySelector('.form-status');
+    if (!status) return;
+    showFormStatus(form, message + ' ', 'error');
+
+    const phoneLink = document.createElement('a');
+    phoneLink.href = 'tel:+79887355451';
+    phoneLink.textContent = 'Позвонить: +7 (988) 735-54-51';
+    const whatsappLink = document.createElement('a');
+    whatsappLink.href = 'https://wa.me/79887553610';
+    whatsappLink.target = '_blank';
+    whatsappLink.rel = 'noopener';
+    whatsappLink.textContent = 'Написать в WhatsApp';
+    status.append(phoneLink, document.createTextNode(' или '), whatsappLink, document.createTextNode('.'));
+  }
+
   async function submitForm(form) {
     const submitButton = form.querySelector('[type="submit"]');
     const originalButtonText = submitButton.textContent;
+    const controller = new AbortController();
+    const timeout = setTimeout(function() { controller.abort(); }, 15000);
     const data = new FormData(form);
     const payload = {};
     const subjectLabels = {
@@ -974,7 +992,8 @@
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: controller.signal
       });
       const result = await response.json();
       if (!response.ok || String(result.success) !== 'true') {
@@ -985,8 +1004,12 @@
       showFormStatus(form, 'Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.', 'success');
       if (form.classList.contains('callback-form')) closeModal();
     } catch (error) {
-      showFormStatus(form, 'Не удалось отправить заявку. Проверьте подключение к интернету и попробуйте ещё раз или позвоните нам: +7 (988) 735-54-51.', 'error');
+      const message = error.name === 'AbortError'
+        ? 'Сервис отправки не ответил вовремя. Заявка не отправлена. Попробуйте ещё раз или свяжитесь с нами:'
+        : 'Не удалось отправить заявку. Попробуйте ещё раз или свяжитесь с нами:';
+      showFormError(form, message);
     } finally {
+      clearTimeout(timeout);
       submitButton.disabled = false;
       submitButton.textContent = originalButtonText;
       form.removeAttribute('aria-busy');
