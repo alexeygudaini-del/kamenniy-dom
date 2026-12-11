@@ -1,57 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://kamenniy-dom.ru/index.html</loc>
-    <lastmod>2024-01-15</lastmod>
+    <loc>https://piton_termo.ru/index.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://kamenniy-dom.ru/calculator.html</loc>
-    <lastmod>2024-01-15</lastmod>
+    <loc>https://piton_termo.ru/calculator.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kamenniy-dom.ru/contacts.html</loc>
-    <lastmod>2024-01-15</lastmod>
+    <loc>https://piton_termo.ru/contacts.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kamenniy-dom.ru/product-thermopanels-clinker.html</loc>
-    <lastmod>2024-01-15</lastmod>
+    <loc>https://piton_termo.ru/product-thermopanels-clinker.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kamenniy-dom.ru/product-thermopanels-flex.html</loc>
-    <lastmod>2024-01-15</lastmod>
+    <loc>https://piton_termo.ru/product-thermopanels-flex.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kamenniy-dom.ru/product-board-flex.html</loc>
-    <lastmod>2024-01-15</lastmod>
+    <loc>https://piton_termo.ru/product-board-flex.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kamenniy-dom.ru/product-panels-flex.html</loc>
-    <lastmod>2024-01-15</lastmod>
+    <loc>https://piton_termo.ru/product-panels-flex.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kamenniy-dom.ru/product-wallpaper-flex.html</loc>
-    <lastmod>2024-01-15</lastmod>
+    <loc>https://piton_termo.ru/product-wallpaper-flex.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kamenniy-dom.ru/product-brick-mesh.html</loc>
-    <lastmod>2024-01-15</lastmod>
+    <loc>https://piton_termo.ru/product-brick-mesh.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+<url>
+    <loc>https://piton_termo.ru/privacy.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>
