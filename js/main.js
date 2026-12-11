@@ -118,16 +118,7 @@
   }
 
   // ===== LOADER =====
-  function hideLoader() {
-    if (loader) loader.classList.add('hidden');
-  }
-
-  if (document.readyState === 'complete') {
-    hideLoader();
-  } else {
-    window.addEventListener('load', hideLoader, { once: true });
-    setTimeout(hideLoader, 3000);
-  }
+  if (loader) loader.remove();
 
   // ===== HEADER SCROLL =====
   let lastScroll = 0;
@@ -379,7 +370,7 @@
     productMainImgContainer.setAttribute('aria-label', 'Увеличить изображение');
     productMainImgContainer.addEventListener('click', function() {
       const img = this.querySelector('img');
-      if (img) openLightbox(img.src, img.alt);
+      if (img) openLightbox(img.dataset.original || img.currentSrc || img.src, img.alt);
     });
     productMainImgContainer.addEventListener('keydown', function(event) {
       if (event.key === 'Enter' || event.key === ' ') {
@@ -396,6 +387,7 @@
       if (!fullImage || !productMainImg) return;
 
       productMainImg.src = fullImage;
+      productMainImg.dataset.original = this.dataset.original || fullImage;
       productMainImg.alt = this.getAttribute('aria-label') + ', вид на доме';
       productThumbs.forEach(function(item) {
         item.classList.remove('active');
@@ -443,10 +435,37 @@
   });
 
   // ===== HERO SLIDER =====
+  function loadHeroImage(element) {
+    if (!element || element.dataset.loaded || element.style.backgroundImage || !element.dataset.bg) return;
+    element.dataset.loaded = 'true';
+    const source = element.dataset.bg;
+    const name = source.split('/').pop().replace(/\.jpg$/i, '');
+    const isBackground = element.classList.contains('hero-slide');
+    const widths = isBackground ? [800, 1600] : [400, 800];
+    const sizes = isBackground ? '100vw' : '(max-width: 768px) 100vw, 50vw';
+    const image = new Image();
+    image.srcset = widths.map(function(width) {
+      return 'images_stonehouse/optimized/' + name + '-' + width + '.webp ' + width + 'w';
+    }).join(', ');
+    image.sizes = sizes;
+    image.src = 'images_stonehouse/optimized/' + name + '-' + widths[1] + '.webp';
+    image.onload = function() {
+      element.style.backgroundImage = 'url("' + image.currentSrc + '")';
+    };
+    image.onerror = function() {
+      element.style.backgroundImage = 'url("' + source + '")';
+    };
+  }
+
   let heroCurrentSlide = 0;
   const heroTotalSlides = heroSlides.length || heroSliderImgs.length;
 
   function heroGoToSlide(index) {
+    loadHeroImage(heroSlides[index]);
+    loadHeroImage(heroSliderImgs[index]);
+    const next = (index + 1) % heroTotalSlides;
+    loadHeroImage(heroSlides[next]);
+    loadHeroImage(heroSliderImgs[next]);
     if (heroSlides.length > 0) {
       heroSlides.forEach(function(slide, i) {
         slide.classList.toggle('active', i === index);
@@ -557,11 +576,8 @@
   // ===== CALCULATOR =====
   const products = [
     { id: 'thermopanels-clinker', name: 'Фасадные термопанели', price: 2800 },
-    { id: 'thermopanels-flex', name: 'Клинкерная плитка', price: 3200 },
     { id: 'brick-mesh', name: 'Гибкий кирпич', price: 2200 },
-    { id: 'board-flex', name: 'Доска из гибкого камня', price: 1800 },
-    { id: 'panels-flex', name: 'Панели из гибкого мрамора', price: 4500 },
-    { id: 'wallpaper-flex', name: 'Обои из гибкого мрамора', price: 1500 }
+    { id: 'board-flex', name: 'Доска из гибкого камня', price: 1800 }
   ];
 
   const services = {
