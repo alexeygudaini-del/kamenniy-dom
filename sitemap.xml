@@ -18,18 +18,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
-    <loc>https://piton_termo.ru/product-thermopanels-clinker.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://piton_termo.ru/product-thermopanels-flex.html</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
+
   <url>
     <loc>https://piton_termo.ru/product-board-flex.html</loc>
     <lastmod>2026-12-04</lastmod>
@@ -54,10 +43,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
-<url>
-    <loc>https://piton_termo.ru/privacy.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+  <url>
+    <loc>https://piton_termo.ru/product-facade-decor.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://piton_termo.ru/product-thermopanels.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>

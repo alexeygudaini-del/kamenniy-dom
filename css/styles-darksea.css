@@ -1,0 +1,55 @@
+/* ===== DARK SEA THEME OVERRIDE =====
+   Палитра SchemeColor "Dark Sea".
+   Подключается после styles.css и переопределяет только цвета.
+   Центральный цвет: #023C4D */
+/* Фоновая текстура гравелия — естественный вид, без тонировки */
+body {
+  background-image: url('../images_stonehouse/gravel-floor-bg.jpg');
+  background-size: 480px;
+  background-repeat: repeat;
+  background-attachment: fixed;
+  background-position: center;
+}
+
+:root {
+  /* Полупрозрачные фоны — сквозь них просвечивает гравелий */
+  --color-bg-page: rgba(255, 255, 255, 0.82);
+  --color-bg-section: rgba(244, 247, 247, 0.82);
+  --color-bg-cream: rgba(232, 239, 239, 0.82);
+  --color-accent: rgba(2, 60, 77, 0.85); /* центральный цвет с лёгкой прозрачностью */
+  --color-accent-hover: #0D4848;
+  --color-text-primary: #10222B;
+  --color-text-secondary: #4A5D66;
+  --color-text-tertiary: #7A8C94;
+  --color-divider: #D3DEDE;
+  --color-dark: #071932;
+}
+
+/* Карточки и блоки — не чисто белые, а с лёгким холодным
+   сине-зелёным оттенком палитры Dark Sea, полупрозрачные */
+.why-us-card,
+.product-card,
+.category-card,
+.review-card,
+.faq-item,
+.contact-form-wrapper {
+  background: rgba(233, 240, 240, 0.88);
+}
+
+/* Неоновая подсветка кнопок */
+.btn,
+.btn-primary,
+button[type="submit"] {
+  box-shadow: 0 0 8px rgba(2, 60, 77, 0.55),
+              0 0 20px rgba(2, 60, 77, 0.35),
+              0 0 40px rgba(13, 72, 72, 0.2);
+  transition: all 0.3s ease;
+}
+
+.btn:hover,
+.btn-primary:hover,
+button[type="submit"]:hover {
+  box-shadow: 0 0 12px rgba(2, 60, 77, 0.8),
+              0 0 30px rgba(2, 60, 77, 0.5),
+              0 0 60px rgba(13, 72, 72, 0.35);
+}

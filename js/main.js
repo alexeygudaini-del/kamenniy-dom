@@ -1,5 +1,5 @@
 /**
- * ПИТОНТЕРМО — Отделочные материалы
+ * ПитонТермо — Отделочные материалы
  * Главный JavaScript файл
  */
 
@@ -26,8 +26,6 @@
   const heroSlides = document.querySelectorAll('.hero-slide');
   const heroSliderImgs = document.querySelectorAll('.hero-slider-img');
   const reviewCards = document.querySelectorAll('.review-card');
-  const reviewsDots = document.querySelectorAll('.reviews-dot');
-  const reviewsArrows = document.querySelectorAll('.reviews-arrow');
   const reviewsTrack = document.querySelector('.reviews-track');
   const productThumbs = document.querySelectorAll('.product-thumb');
   const productMainImg = document.querySelector('.product-main-img img');
@@ -118,7 +116,16 @@
   }
 
   // ===== LOADER =====
-  if (loader) loader.remove();
+  function hideLoader() {
+    if (loader) loader.classList.add('hidden');
+  }
+
+  if (document.readyState === 'complete') {
+    hideLoader();
+  } else {
+    window.addEventListener('load', hideLoader, { once: true });
+    setTimeout(hideLoader, 3000);
+  }
 
   // ===== HEADER SCROLL =====
   let lastScroll = 0;
@@ -370,7 +377,7 @@
     productMainImgContainer.setAttribute('aria-label', 'Увеличить изображение');
     productMainImgContainer.addEventListener('click', function() {
       const img = this.querySelector('img');
-      if (img) openLightbox(img.dataset.original || img.currentSrc || img.src, img.alt);
+      if (img) openLightbox(img.src, img.alt);
     });
     productMainImgContainer.addEventListener('keydown', function(event) {
       if (event.key === 'Enter' || event.key === ' ') {
@@ -387,7 +394,6 @@
       if (!fullImage || !productMainImg) return;
 
       productMainImg.src = fullImage;
-      productMainImg.dataset.original = this.dataset.original || fullImage;
       productMainImg.alt = this.getAttribute('aria-label') + ', вид на доме';
       productThumbs.forEach(function(item) {
         item.classList.remove('active');
@@ -435,37 +441,10 @@
   });
 
   // ===== HERO SLIDER =====
-  function loadHeroImage(element) {
-    if (!element || element.dataset.loaded || element.style.backgroundImage || !element.dataset.bg) return;
-    element.dataset.loaded = 'true';
-    const source = element.dataset.bg;
-    const name = source.split('/').pop().replace(/\.jpg$/i, '');
-    const isBackground = element.classList.contains('hero-slide');
-    const widths = isBackground ? [800, 1600] : [400, 800];
-    const sizes = isBackground ? '100vw' : '(max-width: 768px) 100vw, 50vw';
-    const image = new Image();
-    image.srcset = widths.map(function(width) {
-      return 'images_stonehouse/optimized/' + name + '-' + width + '.webp ' + width + 'w';
-    }).join(', ');
-    image.sizes = sizes;
-    image.src = 'images_stonehouse/optimized/' + name + '-' + widths[1] + '.webp';
-    image.onload = function() {
-      element.style.backgroundImage = 'url("' + image.currentSrc + '")';
-    };
-    image.onerror = function() {
-      element.style.backgroundImage = 'url("' + source + '")';
-    };
-  }
-
   let heroCurrentSlide = 0;
   const heroTotalSlides = heroSlides.length || heroSliderImgs.length;
 
   function heroGoToSlide(index) {
-    loadHeroImage(heroSlides[index]);
-    loadHeroImage(heroSliderImgs[index]);
-    const next = (index + 1) % heroTotalSlides;
-    loadHeroImage(heroSlides[next]);
-    loadHeroImage(heroSliderImgs[next]);
     if (heroSlides.length > 0) {
       heroSlides.forEach(function(slide, i) {
         slide.classList.toggle('active', i === index);
@@ -527,57 +506,29 @@
   heroGoToSlide(0);
   startHeroSlider();
 
-  // ===== REVIEWS SLIDER =====
-  let reviewsCurrentSlide = 0;
-  let reviewsSlidesPerView = 3;
-  let reviewsTotalSlides = reviewCards.length;
+  // ===== REVIEWS MARQUEE =====
+  // Бесконечная лента: дублируем карточки и плавно сдвигаем ленту слева направо (CSS-анимация)
+  if (reviewsTrack && reviewCards.length > 0) {
+    const marquee = document.createElement('div');
+    marquee.className = 'reviews-marquee';
+    reviewsTrack.parentNode.insertBefore(marquee, reviewsTrack);
+    marquee.appendChild(reviewsTrack);
 
-  function updateReviewsPerView() {
-    if (window.innerWidth <= 768) {
-      reviewsSlidesPerView = 1;
-    } else if (window.innerWidth <= 992) {
-      reviewsSlidesPerView = 2;
-    } else {
-      reviewsSlidesPerView = 3;
-    }
+    const marqueeClone = reviewsTrack.cloneNode(true);
+    marqueeClone.classList.add('reviews-track-clone');
+    marqueeClone.setAttribute('aria-hidden', 'true');
+    marqueeClone.querySelectorAll('img').forEach(function(img) { img.loading = 'eager'; });
+    marquee.appendChild(marqueeClone);
   }
-
-  function reviewsGoToSlide(index) {
-    if (!reviewsTrack || reviewCards.length === 0) return;
-    
-    updateReviewsPerView();
-    const maxSlide = Math.max(0, reviewsTotalSlides - reviewsSlidesPerView);
-    reviewsCurrentSlide = Math.min(Math.max(0, index), maxSlide);
-    
-    const slideWidth = reviewCards[0].offsetWidth + 30; // width + gap
-    reviewsTrack.style.transform = `translateX(-${reviewsCurrentSlide * slideWidth}px)`;
-    
-    reviewsDots.forEach(function(dot, i) {
-      dot.classList.toggle('active', i === reviewsCurrentSlide);
-    });
-  }
-
-  reviewsArrows.forEach(function(arrow) {
-    arrow.addEventListener('click', function() {
-      if (this.classList.contains('reviews-arrow-left')) {
-        reviewsGoToSlide(reviewsCurrentSlide - 1);
-      } else {
-        reviewsGoToSlide(reviewsCurrentSlide + 1);
-      }
-    });
-  });
-
-  reviewsDots.forEach(function(dot, index) {
-    dot.addEventListener('click', function() {
-      reviewsGoToSlide(index);
-    });
-  });
 
   // ===== CALCULATOR =====
   const products = [
-    { id: 'thermopanels-clinker', name: 'Фасадные термопанели', price: 2800 },
+    { id: 'thermopanels', name: 'Фасадные термопанели', price: 2800 },
+
     { id: 'brick-mesh', name: 'Гибкий кирпич', price: 2200 },
-    { id: 'board-flex', name: 'Доска из гибкого камня', price: 1800 }
+    { id: 'board-flex', name: 'Доска из гибкого камня', price: 2400 },
+    { id: 'panels-flex', name: 'Панели из гибкого мрамора', price: 4500 },
+    { id: 'wallpaper-flex', name: 'Обои из гибкого мрамора', price: 1500 }
   ];
 
   const services = {
@@ -934,27 +885,9 @@
     status.setAttribute('role', type === 'error' ? 'alert' : 'status');
   }
 
-  function showFormError(form, message) {
-    const status = form.querySelector('.form-status');
-    if (!status) return;
-    showFormStatus(form, message + ' ', 'error');
-
-    const phoneLink = document.createElement('a');
-    phoneLink.href = 'tel:+79887355451';
-    phoneLink.textContent = 'Позвонить: +7 (988) 735-54-51';
-    const whatsappLink = document.createElement('a');
-    whatsappLink.href = 'https://wa.me/79887553610';
-    whatsappLink.target = '_blank';
-    whatsappLink.rel = 'noopener';
-    whatsappLink.textContent = 'Написать в WhatsApp';
-    status.append(phoneLink, document.createTextNode(' или '), whatsappLink, document.createTextNode('.'));
-  }
-
   async function submitForm(form) {
     const submitButton = form.querySelector('[type="submit"]');
     const originalButtonText = submitButton.textContent;
-    const controller = new AbortController();
-    const timeout = setTimeout(function() { controller.abort(); }, 15000);
     const data = new FormData(form);
     const payload = {};
     const subjectLabels = {
@@ -977,14 +910,15 @@
     const calculation = getOrderCalculation();
     if (calculation) payload['Предварительный расчёт'] = calculation;
     payload._subject = form.classList.contains('callback-form')
-      ? 'Заказ звонка с сайта ПИТОНТЕРМО'
-      : 'Заявка с сайта ПИТОНТЕРМО' + (payload.subject ? ': ' + payload.subject : '');
+      ? 'Заказ звонка с сайта ПитонТермо'
+      : 'Заявка с сайта ПитонТермо' + (payload.subject ? ': ' + payload.subject : '');
 
     submitButton.disabled = true;
     submitButton.textContent = 'Отправка…';
     form.setAttribute('aria-busy', 'true');
     showFormStatus(form, 'Отправка…', 'pending');
 
+    // Отправка через FormSubmit (интеграцию Telegram нужно подключать только после deploy Worker)
     try {
       const response = await fetch(form.action, {
         method: 'POST',
@@ -992,8 +926,7 @@
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        body: JSON.stringify(payload),
-        signal: controller.signal
+        body: JSON.stringify(payload)
       });
       const result = await response.json();
       if (!response.ok || String(result.success) !== 'true') {
@@ -1004,12 +937,8 @@
       showFormStatus(form, 'Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.', 'success');
       if (form.classList.contains('callback-form')) closeModal();
     } catch (error) {
-      const message = error.name === 'AbortError'
-        ? 'Сервис отправки не ответил вовремя. Заявка не отправлена. Попробуйте ещё раз или свяжитесь с нами:'
-        : 'Не удалось отправить заявку. Попробуйте ещё раз или свяжитесь с нами:';
-      showFormError(form, message);
+      showFormStatus(form, 'Не удалось отправить заявку. Проверьте подключение к интернету и попробуйте ещё раз или позвоните нам: +7 (988) 735-54-51.', 'error');
     } finally {
-      clearTimeout(timeout);
       submitButton.disabled = false;
       submitButton.textContent = originalButtonText;
       form.removeAttribute('aria-busy');
@@ -1177,5 +1106,25 @@
       reviewsGoToSlide(reviewsCurrentSlide);
     }, 250);
   });
+
+  // ===== BRAND HIGHLIGHT =====
+  // Подсвечивает «ПитонТермо» акцентным цветом везде, кроме подвала
+  function highlightBrand() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node) {
+        if (node.parentElement && node.parentElement.closest('.footer')) return NodeFilter.FILTER_REJECT;
+        return node.textContent.indexOf('ПитонТермо') !== -1 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node) {
+      const span = document.createElement('span');
+      span.className = 'brand-highlight';
+      span.innerHTML = node.textContent.replace(/ПитонТермо/g, '<span class="brand-word">ПитонТермо</span>');
+      node.parentNode.replaceChild(span, node);
+    });
+  }
+  highlightBrand();
 
 })();
