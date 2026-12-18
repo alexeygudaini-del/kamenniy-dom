@@ -3554,21 +3554,23 @@ p {
 .btn {
   background-image: linear-gradient(
     110deg,
-    transparent 46%,
-    rgba(0, 229, 255, 0.22) 48%,
+    transparent 40%,
+    rgba(0, 229, 255, 0.22) 43%,
     rgba(255, 255, 255, 0.95) 50%,
-    rgba(0, 229, 255, 0.22) 52%,
-    transparent 54%
+    rgba(0, 229, 255, 0.22) 57%,
+    transparent 60%
   );
   background-size: 250% 100%;
   background-repeat: no-repeat;
   background-position: 150% 0;
-  animation: btn-light-run 3.2s linear infinite;
+  animation: btn-light-run 4s linear infinite;
 }
 
+/* Вспышка: движение за первые 20% цикла (~0.8s), затем пауза до конца */
 @keyframes btn-light-run {
-  from { background-position: 150% 0; }
-  to { background-position: -60% 0; }
+  0% { background-position: 150% 0; }
+  20% { background-position: -60% 0; }
+  100% { background-position: -60% 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

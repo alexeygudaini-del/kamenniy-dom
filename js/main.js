@@ -1009,6 +1009,12 @@
     });
   });
 
+  // ===== КНОПКИ: случайная фаза бегущей линии =====
+  // Отрицательная задержка — анимация уже «в середине цикла», кнопки не мигают синхронно
+  document.querySelectorAll('.btn').forEach(function(btn) {
+    btn.style.animationDelay = '-' + (Math.random() * 4).toFixed(2) + 's';
+  });
+
   // ===== SCROLL ANIMATIONS =====
   const observerOptions = {
     root: null,

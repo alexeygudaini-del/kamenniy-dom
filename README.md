@@ -167,7 +167,7 @@ npx http-server -p 8000
 
 ## 📞 Контакты
 
-- **Email**: vladgrash32@mail.ru
+- **Email**: PitonTermo@yandex.ru
 - **Телефон**: +7 (___) ___-__-__
 - **Сайт**: piton_termo.ru
 
