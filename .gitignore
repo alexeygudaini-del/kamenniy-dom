@@ -26,3 +26,6 @@ _trash/
 .env.development.local
 .env.test.local
 .env.production.local
+
+# Reference project (read-only)
+FlashSmeta/
