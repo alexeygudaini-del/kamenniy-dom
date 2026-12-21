@@ -747,12 +747,18 @@
         const lines = Array.from(document.querySelectorAll('.total-lines *')).map(function(el) { return el.textContent.trim(); }).filter(Boolean);
         const totalEl = document.querySelector('.total-final-value');
         const total = totalEl ? totalEl.textContent : '';
+        const nameInput = document.getElementById('calc-name');
+        const phoneInput = document.getElementById('calc-phone');
+        const customerName = nameInput ? nameInput.value.trim() : '';
+        const customerPhone = phoneInput ? phoneInput.value.trim() : '';
         const w = window.open('', '_blank');
         if (!w) { window.alert('Разрешите всплывающие окна, чтобы скачать PDF'); return; }
         w.document.write('<html><head><title>Расчёт — ПитонТермо</title></head><body style="font-family:Arial,sans-serif;padding:40px;max-width:700px;margin:0 auto;">' +
           '<h2>Предварительный расчёт — ПитонТермо</h2>' +
           '<p><b>Товар:</b> ' + productLabel + '</p>' +
-          '<p><b>Площадь:</b> ' + (area || '—') + ' м²</p><hr>' +
+          '<p><b>Площадь:</b> ' + (area || '—') + ' м²</p>' +
+          (customerName || customerPhone ? '<p><b>Заказчик:</b> ' + (customerName || '—') + (customerPhone ? ', тел. ' + customerPhone : '') + '</p>' : '') +
+          '<hr>' +
           lines.map(function(l) { return '<p>' + l + '</p>'; }).join('') +
           '<h3>ИТОГОВАЯ СУММА: ' + total + '</h3>' +
           '<p>Расчёт предварительный. Итоговая стоимость согласовывается после уточнения параметров заказа.</p>' +
