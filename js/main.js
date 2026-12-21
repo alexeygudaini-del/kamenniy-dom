@@ -730,7 +730,7 @@
         calculatorState = normalizeCalculatorState(calculatorState);
         if (calculatorState.product && calculatorState.area >= 1) {
           saveCalculatorState(calculatorState);
-          window.location.href = 'contacts.html#write-us';
+          window.open('https://max.ru/join/HVSNo9ZqwvjJZXQ3T0eA9Lp2eTremyPYlhGqXjlCMLs', '_blank');
         } else {
           window.alert('Пожалуйста, выберите товар и укажите площадь не менее 1 м²');
         }
