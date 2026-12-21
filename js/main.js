@@ -728,11 +728,11 @@
       orderBtn.addEventListener('click', function(e) {
         e.preventDefault();
         calculatorState = normalizeCalculatorState(calculatorState);
-        if (calculatorState.product && calculatorState.area >= 1) {
+        if (calculatorState.area >= 1) {
           saveCalculatorState(calculatorState);
           openOrderModal();
         } else {
-          window.alert('Пожалуйста, выберите товар и укажите площадь не менее 1 м²');
+          window.alert('Пожалуйста, укажите площадь не менее 1 м²');
         }
       });
     }
@@ -759,6 +759,13 @@
     }
 
     function printCalcPDF() {
+        const nameInput0 = document.getElementById('calc-name');
+        const phoneInput0 = document.getElementById('calc-phone');
+        if (!nameInput0.value.trim() || !phoneInput0.value.trim()) {
+          window.alert('Пожалуйста, укажите ваше имя и телефон перед скачиванием расчёта');
+          nameInput0.focus();
+          return;
+        }
         const checked = calculatorForm.querySelector('input[name="product"]:checked');
         const productLabel = checked ? checked.closest('.product-option').querySelector('.product-option-label').textContent : '—';
         const areaInput = calculatorForm.querySelector('input[name="area"]');
