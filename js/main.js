@@ -1144,14 +1144,18 @@
       modal = document.createElement('div');
       modal.id = 'contact-max-modal';
       modal.style.cssText = 'position:fixed;inset:0;background:rgba(7,25,50,0.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:2000;';
-      modal.innerHTML = '<div style="background:#fff;border-radius:14px;padding:24px;max-width:420px;width:100%;">' +
-        '<h3 style="margin:0 0 10px;font-family:var(--font-heading);">Прежде чем написать</h3>' +
-        '<p style="margin:0 0 16px;color:var(--color-text-secondary);">Укажите имя и телефон — так мы сможем связаться с вами.</p>' +
+      modal.innerHTML = '<div style="background:#fff;border-radius:14px;padding:24px;max-width:420px;width:100%;position:relative;">' +
+        '<button type="button" id="contact-modal-close" aria-label="Закрыть" style="position:absolute;top:10px;right:12px;border:none;background:none;font-size:22px;line-height:1;cursor:pointer;color:#4A5D66;">×</button>' +
+        '<h3 style="margin:0 0 10px;font-family:var(--font-heading);">Перед обращением в MAX</h3>' +
+        '<p style="margin:0 0 16px;color:var(--color-text-secondary);font-size:14px;">Имя и телефон сохраняются <b>только в вашем браузере</b> на этом устройстве — для удобства, чтобы не вводить повторно. Никуда автоматически они не отправляются: в чат MAX напишите их своим сообщением. Мы их не храним и не передаём третьим лицам.</p>' +
         '<input type="text" id="contact-modal-name" class="form-input" placeholder="Ваше имя" style="width:100%;margin-bottom:10px;">' +
         '<input type="tel" id="contact-modal-phone" class="form-input" placeholder="Телефон" style="width:100%;margin-bottom:16px;">' +
         '<button type="button" class="btn btn-primary btn-block" id="contact-modal-go">Написать в MAX</button>' +
+        '<button type="button" class="btn btn-secondary btn-block" id="contact-modal-back" style="margin-top:10px;">Вернуться на сайт</button>' +
         '</div>';
       document.body.appendChild(modal);
+      modal.querySelector('#contact-modal-close').addEventListener('click', function() { modal.style.display = 'none'; });
+      modal.querySelector('#contact-modal-back').addEventListener('click', function() { modal.style.display = 'none'; });
     }
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem('contactInfo') || '{}'); } catch (e) {}
