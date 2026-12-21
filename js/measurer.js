@@ -214,10 +214,14 @@
       return '<div class="tool-chip"><span>' + label + '</span><button type="button" data-deco-minus="' + key + '" aria-label="Меньше">−</button><b>' + state.deco[key] + '</b><button type="button" data-deco-plus="' + key + '" aria-label="Больше">+</button></div>';
     }
     toolsEl.innerHTML =
-      '<div class="tool-chip"><span>Углы</span><button type="button" data-corner-minus aria-label="Меньше">−</button><b>' + state.corners + '</b><button type="button" data-corner-plus aria-label="Больше">+</button></div>' +
-      '<button type="button" class="btn btn-secondary btn-sm" data-add-opening="window">+ Окно</button>' +
-      '<button type="button" class="btn btn-secondary btn-sm" data-add-opening="door">+ Дверь</button>' +
-      chip('Пилястры', 'pilaster') + chip('Замки', 'zamok') + chip('Фризы', 'friz');
+      '<div style="display:flex;flex-direction:column;gap:8px;">' +
+        '<button type="button" class="btn btn-secondary btn-sm" data-add-opening="window">+ Окно</button>' +
+        '<button type="button" class="btn btn-secondary btn-sm" data-add-opening="door">+ Дверь</button>' +
+      '</div>' +
+      '<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;">' +
+        '<div class="tool-chip"><span>Углы</span><button type="button" data-corner-minus aria-label="Меньше">−</button><b>' + state.corners + '</b><button type="button" data-corner-plus aria-label="Больше">+</button></div>' +
+        chip('Пилястры', 'pilaster') + chip('Замки', 'zamok') + chip('Фризы', 'friz') +
+      '</div>';
   }
 
   function calc() {
