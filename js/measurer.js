@@ -6,7 +6,7 @@
   var state = {
     L: 10, W: 8, h1: 2.7, h2: 2.7,
     exts: [],
-    corners: 4,
+    corners: 0,
     deco: { pilaster: 0, zamok: 0, friz: 0 },
     walls: [],
     selected: null,
