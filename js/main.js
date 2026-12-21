@@ -742,25 +742,39 @@
           '<h3 style="margin:0 0 10px;font-family:var(--font-heading);">Заказ через MAX</h3>' +
           '<p style="margin:0 0 16px;color:var(--color-text-secondary);">Скачайте расчёт в PDF и прикрепите файл в чат — так мы быстрее всё посчитаем.</p>' +
           '<label style="display:block;margin-bottom:6px;font-size:14px;">Площадь, м² (не менее 1)</label>' +
-          '<input type="number" id="order-modal-area" class="form-input" min="1" step="0.1" inputmode="decimal" style="width:100%;margin-bottom:6px;">' +
-          '<p id="order-modal-error" style="display:none;margin:0 0 10px;color:#c0392b;font-size:13px;">Пожалуйста, укажите площадь не менее 1 м²</p>' +
+          '<input type="number" id="order-modal-area" class="form-input" min="1" step="0.1" inputmode="decimal" style="width:100%;margin-bottom:10px;">' +
+          '<input type="text" id="order-modal-name" class="form-input" placeholder="Ваше имя" style="width:100%;margin-bottom:10px;">' +
+          '<input type="tel" id="order-modal-phone" class="form-input" placeholder="Телефон" style="width:100%;margin-bottom:6px;">' +
+          '<p id="order-modal-error" style="display:none;margin:0 0 10px;color:#c0392b;font-size:13px;">Пожалуйста, укажите площадь не менее 1 м², имя и телефон</p>' +
           '<button type="button" class="btn btn-secondary btn-block" id="order-modal-pdf" style="margin-bottom:10px;">Скачать PDF</button>' +
           '<button type="button" class="btn btn-primary btn-block" id="order-modal-max">Скачал, открыть MAX</button>' +
+          '<button type="button" class="btn btn-secondary btn-block" id="order-modal-back" style="margin-top:10px;">Вернуться на сайт</button>' +
           '</div>';
         document.body.appendChild(modal);
       }
       modal.querySelector('#order-modal-area').value = calculatorState.area >= 1 ? calculatorState.area : '';
+      const cn = document.getElementById('calc-name'), cp = document.getElementById('calc-phone');
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem('contactInfo') || '{}'); } catch (e) {}
+      modal.querySelector('#order-modal-name').value = (cn && cn.value.trim()) || saved.name || '';
+      modal.querySelector('#order-modal-phone').value = (cp && cp.value.trim()) || saved.phone || '';
       modal.querySelector('#order-modal-error').style.display = 'none';
+      modal.querySelector('#order-modal-back').addEventListener('click', function() { modal.style.display = 'none'; });
       document.getElementById('order-modal-pdf').addEventListener('click', printCalcPDF);
       document.getElementById('order-modal-max').addEventListener('click', function() {
         const area = parseFloat(modal.querySelector('#order-modal-area').value);
-        if (!(area >= 1)) {
+        const name = modal.querySelector('#order-modal-name').value.trim();
+        const phone = modal.querySelector('#order-modal-phone').value.trim();
+        if (!(area >= 1) || !name || !phone) {
           modal.querySelector('#order-modal-error').style.display = 'block';
           modal.querySelector('#order-modal-area').focus();
           return;
         }
         calculatorState.area = area;
         saveCalculatorState(calculatorState);
+        try { localStorage.setItem('contactInfo', JSON.stringify({ name: name, phone: phone })); } catch (e) {}
+        if (cn) cn.value = name;
+        if (cp) cp.value = phone;
         modal.style.display = 'none';
         window.open('https://max.ru/join/HVSNo9ZqwvjJZXQ3T0eA9Lp2eTremyPYlhGqXjlCMLs', '_blank');
       });
