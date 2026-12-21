@@ -730,16 +730,35 @@
         calculatorState = normalizeCalculatorState(calculatorState);
         if (calculatorState.product && calculatorState.area >= 1) {
           saveCalculatorState(calculatorState);
-          window.open('https://max.ru/join/HVSNo9ZqwvjJZXQ3T0eA9Lp2eTremyPYlhGqXjlCMLs', '_blank');
+          openOrderModal();
         } else {
           window.alert('Пожалуйста, выберите товар и укажите площадь не менее 1 м²');
         }
       });
     }
 
-    const pdfBtn = document.getElementById('calc-pdf');
-    if (pdfBtn) {
-      pdfBtn.addEventListener('click', function() {
+    function openOrderModal() {
+      let modal = document.getElementById('order-max-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'order-max-modal';
+        modal.style.cssText = 'position:fixed;inset:0;background:rgba(7,25,50,0.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:2000;';
+        modal.innerHTML = '<div style="background:#fff;border-radius:14px;padding:24px;max-width:420px;width:100%;">' +
+          '<h3 style="margin:0 0 10px;font-family:var(--font-heading);">Заказ через MAX</h3>' +
+          '<p style="margin:0 0 16px;color:var(--color-text-secondary);">Скачайте расчёт в PDF и прикрепите файл в чат — так мы быстрее всё посчитаем.</p>' +
+          '<button type="button" class="btn btn-secondary btn-block" id="order-modal-pdf" style="margin-bottom:10px;">Скачать PDF</button>' +
+          '<button type="button" class="btn btn-primary btn-block" id="order-modal-max">Скачал, открыть MAX</button>' +
+          '</div>';
+        document.body.appendChild(modal);
+      }
+      document.getElementById('order-modal-pdf').addEventListener('click', printCalcPDF);
+      document.getElementById('order-modal-max').addEventListener('click', function() {
+        modal.style.display = 'none';
+        window.open('https://max.ru/join/HVSNo9ZqwvjJZXQ3T0eA9Lp2eTremyPYlhGqXjlCMLs', '_blank');
+      });
+    }
+
+    function printCalcPDF() {
         const checked = calculatorForm.querySelector('input[name="product"]:checked');
         const productLabel = checked ? checked.closest('.product-option').querySelector('.product-option-label').textContent : '—';
         const areaInput = calculatorForm.querySelector('input[name="area"]');
@@ -776,7 +795,11 @@
         });
         calculatorForm.querySelectorAll('.product-option, .service-option').forEach(function(opt) { opt.classList.remove('selected'); });
         updateCalculatorUI();
-      });
+    }
+
+    const pdfBtn = document.getElementById('calc-pdf');
+    if (pdfBtn) {
+      pdfBtn.addEventListener('click', printCalcPDF);
     }
 
     restoreCalculatorForm();
