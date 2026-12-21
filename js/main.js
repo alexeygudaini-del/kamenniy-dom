@@ -728,12 +728,7 @@
       orderBtn.addEventListener('click', function(e) {
         e.preventDefault();
         calculatorState = normalizeCalculatorState(calculatorState);
-        if (calculatorState.area >= 1) {
-          saveCalculatorState(calculatorState);
-          openOrderModal();
-        } else {
-          window.alert('Пожалуйста, укажите площадь не менее 1 м²');
-        }
+        openOrderModal();
       });
     }
 
@@ -746,13 +741,26 @@
         modal.innerHTML = '<div style="background:#fff;border-radius:14px;padding:24px;max-width:420px;width:100%;">' +
           '<h3 style="margin:0 0 10px;font-family:var(--font-heading);">Заказ через MAX</h3>' +
           '<p style="margin:0 0 16px;color:var(--color-text-secondary);">Скачайте расчёт в PDF и прикрепите файл в чат — так мы быстрее всё посчитаем.</p>' +
+          '<label style="display:block;margin-bottom:6px;font-size:14px;">Площадь, м² (не менее 1)</label>' +
+          '<input type="number" id="order-modal-area" class="form-input" min="1" step="0.1" inputmode="decimal" style="width:100%;margin-bottom:6px;">' +
+          '<p id="order-modal-error" style="display:none;margin:0 0 10px;color:#c0392b;font-size:13px;">Пожалуйста, укажите площадь не менее 1 м²</p>' +
           '<button type="button" class="btn btn-secondary btn-block" id="order-modal-pdf" style="margin-bottom:10px;">Скачать PDF</button>' +
           '<button type="button" class="btn btn-primary btn-block" id="order-modal-max">Скачал, открыть MAX</button>' +
           '</div>';
         document.body.appendChild(modal);
       }
+      modal.querySelector('#order-modal-area').value = calculatorState.area >= 1 ? calculatorState.area : '';
+      modal.querySelector('#order-modal-error').style.display = 'none';
       document.getElementById('order-modal-pdf').addEventListener('click', printCalcPDF);
       document.getElementById('order-modal-max').addEventListener('click', function() {
+        const area = parseFloat(modal.querySelector('#order-modal-area').value);
+        if (!(area >= 1)) {
+          modal.querySelector('#order-modal-error').style.display = 'block';
+          modal.querySelector('#order-modal-area').focus();
+          return;
+        }
+        calculatorState.area = area;
+        saveCalculatorState(calculatorState);
         modal.style.display = 'none';
         window.open('https://max.ru/join/HVSNo9ZqwvjJZXQ3T0eA9Lp2eTremyPYlhGqXjlCMLs', '_blank');
       });
