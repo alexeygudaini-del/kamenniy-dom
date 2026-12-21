@@ -53,26 +53,19 @@
     <div class="container">
       <div class="header-inner">
         <a href="index.html" class="header-logo" aria-label="ПитонТермо — на главную">
-          <span class="header-logo-text">ПитонТермо</span>
-          <span class="header-logo-subtitle">Отделочные материалы</span>
+          <div class="header-logo-text">ПитонТермо</div>
+          <div class="header-logo-subtitle">Отделочные материалы</div>
         </a>
         
         <nav class="nav" role="navigation" aria-label="Основная навигация">
           <ul class="nav-list">
             <li class="nav-item"><a href="index.html" class="nav-link">Главная</a></li>
-            <li class="nav-item nav-item-dropdown">
+            <li class="nav-item">
               <a href="#" class="nav-link has-dropdown" aria-expanded="false" aria-haspopup="true">
                 Товары
-                <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                <svg class="dropdown-arrow" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
-              <div class="dropdown" role="menu">
-                <a href="product-thermopanels.html" class="dropdown-item" role="menuitem">Фасадные термопанели</a>
-                <a href="product-brick-mesh.html" class="dropdown-item" role="menuitem">Гибкий кирпич</a>
-                <a href="product-panels-flex.html" class="dropdown-item" role="menuitem">Панели из гибкого мрамора <span class="dropdown-tag">СКОРО</span></a>
-                <a href="product-board-flex.html" class="dropdown-item" role="menuitem">Доска из гибкого камня <span class="dropdown-tag">СКОРО</span></a>
-                <a href="product-wallpaper-flex.html" class="dropdown-item" role="menuitem">Обои из гибкого мрамора <span class="dropdown-tag">СКОРО</span></a>
-                <a href="product-facade-decor.html" class="dropdown-item" role="menuitem">Фасадный декор <span class="dropdown-tag">СКОРО</span></a>
-              </div>
+              <div class="dropdown"><a href="product-thermopanels.html" class="dropdown-item">Фасадные термопанели</a><a href="product-brick-mesh.html" class="dropdown-item">Гибкий кирпич</a><a href="product-panels-flex.html" class="dropdown-item">Панели из гибкого мрамора <span class="dropdown-tag">СКОРО</span></a><a href="product-board-flex.html" class="dropdown-item">Доска из гибкого камня <span class="dropdown-tag">СКОРО</span></a><a href="product-wallpaper-flex.html" class="dropdown-item">Обои из гибкого мрамора <span class="dropdown-tag">СКОРО</span></a><a href="product-facade-decor.html" class="dropdown-item">Фасадный декор <span class="dropdown-tag">СКОРО</span></a></div>
             </li>
             <li class="nav-item"><a href="calculator.html" class="nav-link">Калькулятор</a></li>
             <li class="nav-item"><a href="measurer.html" class="nav-link active">Замерь сам</a></li>
@@ -120,8 +113,8 @@
       <div class="container">
         <nav class="breadcrumbs" aria-label="Хлебные крошки">
           <a href="index.html">Главная</a>
-          <span class="breadcrumbs-separator">/</span>
-          <span class="breadcrumbs-current">Замерь сам</span>
+          <span class="breadcrumb-separator" aria-hidden="true">→</span>
+          <span aria-current="page">Замерь сам</span>
         </nav>
         <h1>Замерь сам</h1>
         <p class="page-hero-subtitle">Укажите размеры дома и пристроек, отметьте окна и двери — и перенесите готовый расчёт в калькулятор</p>
