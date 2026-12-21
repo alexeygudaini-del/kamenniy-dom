@@ -762,8 +762,19 @@
         const nameInput0 = document.getElementById('calc-name');
         const phoneInput0 = document.getElementById('calc-phone');
         if (!nameInput0.value.trim() || !phoneInput0.value.trim()) {
-          window.alert('Пожалуйста, укажите ваше имя и телефон перед скачиванием расчёта');
-          nameInput0.focus();
+          let tip = document.getElementById('calc-tip-modal');
+          if (!tip) {
+            tip = document.createElement('div');
+            tip.id = 'calc-tip-modal';
+            tip.style.cssText = 'position:fixed;inset:0;background:rgba(7,25,50,0.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:2000;';
+            tip.innerHTML = '<div style="background:#fff;border-radius:14px;padding:24px;max-width:380px;width:100%;text-align:center;">' +
+              '<p style="margin:0 0 16px;">Пожалуйста, укажите ваше имя и телефон в полях выше — они попадут в расчёт.</p>' +
+              '<button type="button" class="btn btn-primary btn-block" id="calc-tip-ok">Понятно, вернуться к полям</button>' +
+              '</div>';
+            document.body.appendChild(tip);
+            tip.querySelector('#calc-tip-ok').addEventListener('click', function() { tip.style.display = 'none'; nameInput0.focus(); });
+          }
+          tip.style.display = 'flex';
           return;
         }
         const checked = calculatorForm.querySelector('input[name="product"]:checked');
