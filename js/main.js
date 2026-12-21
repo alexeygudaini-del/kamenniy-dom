@@ -759,6 +759,17 @@
           '<p>Телефон: +7 (988) 755-36-10</p></body></html>');
         w.document.close();
         w.print();
+        // После скачивания PDF расчёт обнуляется
+        calculatorState = { product: null, area: 0, corners: 0, slopes: 0, services: [] };
+        try { localStorage.removeItem('calculatorState'); } catch (e) {}
+        calculatorForm.querySelectorAll('input[name="product"]').forEach(function(r) { r.checked = false; });
+        calculatorForm.querySelectorAll('input[name="service"]').forEach(function(c) { c.checked = false; });
+        ['area', 'corners', 'slopes'].forEach(function(name) {
+          var input = calculatorForm.querySelector('input[name="' + name + '"]');
+          if (input) input.value = name === 'area' ? '' : '0';
+        });
+        calculatorForm.querySelectorAll('.product-option, .service-option').forEach(function(opt) { opt.classList.remove('selected'); });
+        updateCalculatorUI();
       });
     }
 
