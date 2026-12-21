@@ -1137,6 +1137,44 @@
     imageObserver.observe(img);
   });
 
+  // ===== MAX links: ask name/phone before opening chat =====
+  function openContactModal(href) {
+    let modal = document.getElementById('contact-max-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'contact-max-modal';
+      modal.style.cssText = 'position:fixed;inset:0;background:rgba(7,25,50,0.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:2000;';
+      modal.innerHTML = '<div style="background:#fff;border-radius:14px;padding:24px;max-width:420px;width:100%;">' +
+        '<h3 style="margin:0 0 10px;font-family:var(--font-heading);">Прежде чем написать</h3>' +
+        '<p style="margin:0 0 16px;color:var(--color-text-secondary);">Укажите имя и телефон — так мы сможем связаться с вами.</p>' +
+        '<input type="text" id="contact-modal-name" class="form-input" placeholder="Ваше имя" style="width:100%;margin-bottom:10px;">' +
+        '<input type="tel" id="contact-modal-phone" class="form-input" placeholder="Телефон" style="width:100%;margin-bottom:16px;">' +
+        '<button type="button" class="btn btn-primary btn-block" id="contact-modal-go">Написать в MAX</button>' +
+        '</div>';
+      document.body.appendChild(modal);
+    }
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem('contactInfo') || '{}'); } catch (e) {}
+    modal.querySelector('#contact-modal-name').value = saved.name || '';
+    modal.querySelector('#contact-modal-phone').value = saved.phone || '';
+    modal.style.display = 'flex';
+    modal.querySelector('#contact-modal-go').onclick = function() {
+      const name = modal.querySelector('#contact-modal-name').value.trim();
+      const phone = modal.querySelector('#contact-modal-phone').value.trim();
+      if (!name || !phone) { window.alert('Пожалуйста, укажите имя и телефон'); return; }
+      try { localStorage.setItem('contactInfo', JSON.stringify({ name: name, phone: phone })); } catch (e) {}
+      modal.style.display = 'none';
+      window.open(href, '_blank');
+    };
+  }
+
+  document.addEventListener('click', function(e) {
+    const link = e.target.closest('a[href*="max.ru/join"]');
+    if (!link) return;
+    e.preventDefault();
+    openContactModal(link.href);
+  });
+
   // ===== INIT =====
   function init() {
     loadOrderSummary();
