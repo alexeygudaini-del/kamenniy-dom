@@ -30,7 +30,7 @@
   const productThumbs = document.querySelectorAll('.product-thumb');
   const productMainImg = document.querySelector('.product-main-img img');
   const productMainImgContainer = document.querySelector('.product-main-img');
-  const calculatorForm = document.querySelector('.calculator-wrapper');
+  const calculatorForm = document.querySelector('#calculator-form') || document.querySelector('.calculator-wrapper');
   const contactForms = document.querySelectorAll('.contact-form');
   const callbackForm = document.querySelector('.callback-form');
   const phoneInputs = document.querySelectorAll('input[type="tel"]');
@@ -734,6 +734,31 @@
         } else {
           window.alert('Пожалуйста, выберите товар и укажите площадь не менее 1 м²');
         }
+      });
+    }
+
+    const pdfBtn = document.getElementById('calc-pdf');
+    if (pdfBtn) {
+      pdfBtn.addEventListener('click', function() {
+        const checked = calculatorForm.querySelector('input[name="product"]:checked');
+        const productLabel = checked ? checked.closest('.product-option').querySelector('.product-option-label').textContent : '—';
+        const areaInput = calculatorForm.querySelector('input[name="area"]');
+        const area = areaInput ? areaInput.value : '';
+        const lines = Array.from(document.querySelectorAll('.total-lines *')).map(function(el) { return el.textContent.trim(); }).filter(Boolean);
+        const totalEl = document.querySelector('.total-final-value');
+        const total = totalEl ? totalEl.textContent : '';
+        const w = window.open('', '_blank');
+        if (!w) { window.alert('Разрешите всплывающие окна, чтобы скачать PDF'); return; }
+        w.document.write('<html><head><title>Расчёт — ПитонТермо</title></head><body style="font-family:Arial,sans-serif;padding:40px;max-width:700px;margin:0 auto;">' +
+          '<h2>Предварительный расчёт — ПитонТермо</h2>' +
+          '<p><b>Товар:</b> ' + productLabel + '</p>' +
+          '<p><b>Площадь:</b> ' + (area || '—') + ' м²</p><hr>' +
+          lines.map(function(l) { return '<p>' + l + '</p>'; }).join('') +
+          '<h3>ИТОГОВАЯ СУММА: ' + total + '</h3>' +
+          '<p>Расчёт предварительный. Итоговая стоимость согласовывается после уточнения параметров заказа.</p>' +
+          '<p>Телефон: +7 (988) 755-36-10</p></body></html>');
+        w.document.close();
+        w.print();
       });
     }
 
